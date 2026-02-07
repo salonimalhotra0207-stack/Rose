@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Pookie!</title>
+
+<style>
+:root {
+    --pink: #ffdae0;
+    --dark-pink: #ff85a2;
+    --pastel-blue: #e0f2ff;
+    --text-color: #5d4037;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--pink);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Pages */
+.page {
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    padding: 2rem;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    animation: fadeIn 0.6s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.sticker {
+    font-size: 80px;
+    margin-bottom: 15px;
+}
+
+h1, h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.1rem;
+    color: #777;
+}
+
+/* Buttons */
+.btn-container {
+    position: relative;
+    margin-top: 30px;
+    height: 60px;
+}
+
+button {
+    padding: 12px 35px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: var(--dark-pink);
+    color: white;
+}
+
+#noBtn {
+    background: var(--pastel-blue);
+    color: #555;
+    position: absolute;
+}
+
+/* Bouquet */
+.bouquet {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.rose-item {
+    font-size: 42px;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s;
+}
+
+.rose-item:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.rose-item.used {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+#message-display {
+    min-height: 60px;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: var(--pastel-blue);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+    <div class="sticker">🧸🌹</div>
+    <h1>Happy Rose Day!</h1>
+    <p>Thank you for not breaking up with me.</p>
+    <p><strong>Will you accept this rose?</strong></p>
+
+    <div class="btn-container">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page hidden">
+    <h2>Click the roses 🌹</h2>
+    <div class="bouquet" id="bouquetGrid"></div>
+    <div id="message-display">Pick a rose from the pookie bouquet…</div>
+</div>
+
+<script>
+const messages = [
+    "i love you",
+    "thank you for not breaking up",
+    "phool for my fool",
+    "sorry for whenever i hurt you",
+    "itne handsome kaise ho",
+    "pookie bear",
+    "fav pahadi",
+    "the best man i know",
+    "teri saari sadness mai rkhlungi",
+    "teri mummy ke chhole poori",
+    "ghar bulaalee",
+    "kisses 💋💋💋"
+];
+
+// Shuffle messages
+messages.sort(() => Math.random() - 0.5);
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const bouquetGrid = document.getElementById("bouquetGrid");
+const messageDisplay = document.getElementById("message-display");
+
+// Move NO button (desktop + mobile)
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// YES button
+yesBtn.addEventListener("click", () => {
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+    generateBouquet();
+});
+
+// Create bouquet
+function generateBouquet() {
+    bouquetGrid.innerHTML = "";
+    messages.forEach(msg => {
+        const rose = document.createElement("div");
+        rose.className = "rose-item";
+        rose.innerText = "🌹";
+        rose.addEventListener("click", () => {
+            messageDisplay.innerText = msg;
+            rose.classList.add("used");
+        });
+        bouquetGrid.appendChild(rose);
+    });
+}
+</script>
+
+</body>
+</html>
